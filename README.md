@@ -29,10 +29,12 @@ to write somewhere else (the directory is created if needed; an empty
 OUTPUT_DIR=./out python3 main.py
 ```
 
-The program self-checks before writing — single line, 1–160 characters,
-no leading or trailing whitespace — and reads the file back afterwards,
-exiting nonzero if anything is off. It prints where it wrote the file
-plus the character and byte counts.
+Before writing, the program checks the line against the bounty rules —
+a single line of 1–160 characters, plain spaces only, and no padding at
+either end. After writing, it reads the file back and compares it byte
+for byte with the line above. Any failure (including an unwritable
+`OUTPUT_DIR`) prints a plain error to stderr and exits nonzero; on
+success it prints the output path plus the character and byte counts.
 
 ## Verify
 

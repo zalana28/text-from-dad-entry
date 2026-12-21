@@ -45,3 +45,27 @@ oil, and call your mother before she calls me. - Dad" (122 chars)
 - Plain ASCII, no emoji, no all-caps shouting: restraint reads more like
   a real dad than a caricature, and it keeps the byte count equal to the
   character count (122 = 122), which makes verification trivial.
+
+## Revision pass
+
+Second authoring pass (2026-12-21); the dad line itself is unchanged.
+
+- `main.py`: tightened `check_reply` — named `MIN_CHARACTERS` alongside
+  the 160 cap, and it now also rejects tabs and other control characters
+  (reported by code point, e.g. U+0007), not just line breaks and
+  padding. All violations are still reported in one run.
+- `main.py`: filesystem failures (unwritable `OUTPUT_DIR`) now print a
+  one-line `error: cannot write ...` to stderr and exit 1 instead of a
+  traceback; the read-back mismatch message now states the actual vs
+  expected byte counts.
+- `README.md`: rewrote the self-check paragraph to describe the checks
+  in order (rules before writing, byte-for-byte read-back after, plain
+  stderr error + nonzero exit on failure). Title, badges, and the
+  122-byte verify count untouched.
+- Tests: pre-revision run wrote 122 bytes, no trailing newline. After
+  the edits, two runs with different `OUTPUT_DIR` values (one nested,
+  created on demand) each printed 122 characters / 122 bytes;
+  `wc -c` = 122 for both, `cmp` byte-identical between them and against
+  the pre-revision output. Validator spot-checks: shipped line passes,
+  tab/control/empty/161-char inputs are rejected. Unwritable
+  `OUTPUT_DIR` exits 1 with the new error line.
